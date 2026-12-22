@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="origin">
   <meta name="author" content="Paperless Post">
-  <meta name="theme-color" content="#f5f0e6">
+  <meta name="theme-color" content="#f6f1e8">
   <meta property="og:title" content="Paperless Post | Digital Invitations &amp; RSVP Tracking">
   <meta property="og:description" content="Beautiful online invitations with personalized digital envelopes and real-time RSVP tracking.">
   <meta property="og:type" content="website">
@@ -29,15 +29,17 @@
   <style>
     /* ── Tokens & reset ─────────────────────────────────────────────── */
     :root {
-      --paper: #f5f0e6;
+      --paper: #f6f1e8;
       --paper-deep: #ece4d5;
       --card: #fffdf8;
       --ink: #1b211e;
       --ink-soft: #3c433e;
-      --muted: #64675f;
+      --muted: #5b5f57;
+      /* fine paper grain (inline SVG noise, ~1 KB, no network request) */
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .25 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
       --line: rgba(27, 33, 30, .14);
-      --accent: #a8462c;
-      --accent-dark: #87331f;
+      --accent: #9e3f27;
+      --accent-dark: #7d2f1b;
       --navy: #1f2d45;
       --forest: #203b33;
       --wine: #7c2f36;
@@ -56,14 +58,21 @@
       font-size: 16px;
       line-height: 1.6;
       color: var(--ink);
+      /* Polished stationery backdrop: fine grain over soft blush / powder-blue / sand washes on warm ivory */
       background-color: var(--paper);
-      background-image: radial-gradient(rgba(27, 33, 30, .035) .6px, transparent .6px);
-      background-size: 5px 5px;
+      background-image:
+        var(--grain),
+        radial-gradient(1200px 680px at 92% -8%, rgba(187, 209, 226, .55) 0%, rgba(187, 209, 226, 0) 64%),
+        radial-gradient(1050px 660px at -6% 4%, rgba(236, 203, 189, .46) 0%, rgba(236, 203, 189, 0) 62%),
+        radial-gradient(1300px 760px at 50% 108%, rgba(228, 212, 184, .55) 0%, rgba(228, 212, 184, 0) 66%),
+        linear-gradient(180deg, #f9f5ee 0%, #f5f0e6 42%, #f2ebdf 100%);
+      background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      background-size: 180px 180px, auto, auto, auto, auto;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    ::selection { background: #a8462c; color: #fff9f1; }
+    ::selection { background: #9e3f27; color: #fff9f1; }
 
     a { color: inherit; text-decoration: none; }
     img, svg { display: block; }
@@ -158,7 +167,14 @@
     .js .redirect-overlay {
       position: fixed; inset: 0; z-index: 9999;
       display: grid; place-items: center; padding: 24px;
-      background: radial-gradient(circle at 50% 34%, #fcf8f0 0, #f3ecdf 58%, #e9dfce 100%);
+      background-color: var(--paper);
+      background-image:
+        var(--grain),
+        radial-gradient(900px 540px at 84% 6%, rgba(187, 209, 226, .5) 0%, rgba(187, 209, 226, 0) 62%),
+        radial-gradient(820px 520px at 10% 94%, rgba(236, 203, 189, .55) 0%, rgba(236, 203, 189, 0) 62%),
+        radial-gradient(circle at 50% 36%, #fdfaf4 0, #f6f0e5 58%, #ece3d3 100%);
+      background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+      background-size: 180px 180px, auto, auto, auto;
       opacity: 1; transition: opacity .35s ease, visibility .35s ease;
     }
     .redirect-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -216,8 +232,10 @@
 
     .site-header {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(245, 240, 230, .97);
-      border-bottom: 1px solid var(--line);
+      background: rgba(248, 244, 236, .86);
+      -webkit-backdrop-filter: blur(16px) saturate(1.25);
+      backdrop-filter: blur(16px) saturate(1.25);
+      border-bottom: 1px solid rgba(27, 33, 30, .1);
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
 
@@ -401,7 +419,7 @@
     @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 
     /* ── Occasion ribbon ────────────────────────────────────────────── */
-    .ribbon { padding: 19px 24px; border-block: 1px solid var(--line); background: rgba(255, 253, 248, .35); }
+    .ribbon { padding: 19px 24px; border-block: 1px solid var(--line); background: rgba(255, 253, 248, .46); }
     .ribbon ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 4px; }
     .ribbon li {
       display: flex; align-items: center; white-space: nowrap;
@@ -469,7 +487,7 @@
       content: ""; position: absolute; inset: 0; opacity: .85;
       background-image:
         radial-gradient(circle, #1f2d45 0 .62cqw, transparent .76cqw),
-        radial-gradient(circle, #a8462c 0 .58cqw, transparent .72cqw),
+        radial-gradient(circle, #9e3f27 0 .58cqw, transparent .72cqw),
         radial-gradient(circle, #fff8ea 0 .8cqw, transparent .94cqw);
       background-size: 21cqw 21cqw, 17cqw 17cqw, 29cqw 29cqw;
       background-position: 4cqw 5cqw, 11cqw 13cqw, 1cqw 8cqw;
@@ -586,7 +604,7 @@
     .occ-card:hover .occ-arrow { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: translateX(3px); }
 
     /* ── How it works ───────────────────────────────────────────────── */
-    .how { border-top: 1px solid var(--line); background: rgba(255, 253, 248, .42); }
+    .how { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 253, 248, .58) 0%, rgba(255, 253, 248, .3) 100%); }
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.2vw, 44px); }
     .step { padding-top: 24px; border-top: 1px solid var(--ink); }
     .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
@@ -621,8 +639,7 @@
     /* ── Brand statement ────────────────────────────────────────────── */
     .quote-section {
       text-align: center; background:
-        radial-gradient(ellipse at 50% 50%, rgba(255, 253, 248, .65) 0, transparent 62%),
-        var(--paper);
+        radial-gradient(ellipse at 50% 50%, rgba(255, 253, 248, .7) 0, rgba(255, 253, 248, 0) 64%);
     }
     .quote-inner { max-width: 940px; margin-inline: auto; }
     .quote-mark { display: block; height: 54px; margin-bottom: 18px; font-family: var(--serif); font-size: 6rem; line-height: .9; color: var(--accent); }
@@ -852,11 +869,11 @@
               <svg class="inv-fan" viewBox="0 0 120 78" fill="none">
                 <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
                   <path d="M12 72a48 48 0 0 1 96 0"/>
-                  <path d="M26 72a34 34 0 0 1 68 0" stroke="#a8462c"/>
+                  <path d="M26 72a34 34 0 0 1 68 0" stroke="#9e3f27"/>
                   <path d="M40 72a20 20 0 0 1 40 0"/>
                   <path d="M60 72V26M60 72 36 40M60 72l24-32M60 72 20 56M60 72l40-16"/>
                 </g>
-                <circle cx="60" cy="72" r="4.5" fill="#a8462c"/>
+                <circle cx="60" cy="72" r="4.5" fill="#9e3f27"/>
                 <path d="M8 72h104" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
               </svg>
               <span class="inv-title">A Summer<em>Supper</em></span>
@@ -923,11 +940,11 @@
                 <svg class="mini-arch" viewBox="0 0 120 78" fill="none">
                   <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                     <path d="M14 71a46 46 0 0 1 92 0"/>
-                    <path d="M27 71a33 33 0 0 1 66 0" stroke="#a8462c"/>
+                    <path d="M27 71a33 33 0 0 1 66 0" stroke="#9e3f27"/>
                     <path d="M40 71a20 20 0 0 1 40 0"/>
                     <path d="M60 71V28M60 71 37 41M60 71l23-30M60 71 22 56M60 71l38-15"/>
                   </g>
-                  <circle cx="60" cy="71" r="4" fill="#a8462c"/>
+                  <circle cx="60" cy="71" r="4" fill="#9e3f27"/>
                 </svg>
                 <span class="mini-kicker">Together with their families</span>
                 <span class="mini-names">Maya <em>&amp;</em> Theo</span>
@@ -1035,7 +1052,7 @@
               <div class="mini mini-biz mini-main">
                 <svg class="mini-biz-mark" viewBox="0 0 32 32" fill="none">
                   <rect x="3" y="3" width="17" height="17" stroke="#1f2d45" stroke-width="1.8"/>
-                  <rect x="12" y="12" width="17" height="17" fill="#a8462c"/>
+                  <rect x="12" y="12" width="17" height="17" fill="#9e3f27"/>
                 </svg>
                 <span class="mini-kicker">You’re invited</span>
                 <span class="mini-biz-title">The Annual Dinner</span>
